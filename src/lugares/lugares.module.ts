@@ -8,6 +8,6 @@ import { LugaresController } from './lugares.controller';
   imports: [TypeOrmModule.forFeature([Lugar])],
   providers: [LugaresService],
   controllers: [LugaresController],
-  exports: [TypeOrmModule]
+  exports: [LugaresService], // ✅ exportamos solo lo que realmente se usa
 })
 export class LugaresModule {}

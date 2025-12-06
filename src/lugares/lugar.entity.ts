@@ -1,5 +1,7 @@
 import { Entity, PrimaryGeneratedColumn, Column, OneToMany } from 'typeorm';
 import { Imagen } from '../imagenes/imagen.entity';
+import { Comentario } from '../comentarios/comentario.entity';
+import { Favorito } from '../favoritos/favorito.entity';
 
 @Entity('lugares')
 export class Lugar {
@@ -27,6 +29,15 @@ export class Lugar {
   @Column({ nullable: true })
   categoria_id: number;
 
+  // 🔹 Relación con imágenes
   @OneToMany(() => Imagen, imagen => imagen.lugar)
   imagenes: Imagen[];
+
+  // 🔹 Relación con comentarios
+  @OneToMany(() => Comentario, comentario => comentario.lugar)
+  comentarios: Comentario[];
+
+  // 🔹 Relación con favoritos
+  @OneToMany(() => Favorito, favorito => favorito.lugar)
+  favoritos: Favorito[];
 }

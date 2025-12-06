@@ -1,4 +1,4 @@
-import { Entity, PrimaryGeneratedColumn, ManyToOne, Column } from 'typeorm';
+import { Entity, PrimaryGeneratedColumn, ManyToOne, Column, CreateDateColumn } from 'typeorm';
 import { Usuario } from '../usuarios/usuario.entity';
 import { Lugar } from '../lugares/lugar.entity';
 
@@ -7,12 +7,19 @@ export class Favorito {
   @PrimaryGeneratedColumn()
   id: number;
 
-  @ManyToOne(() => Usuario, usuario => usuario.id, { onDelete: 'CASCADE' })
+  @ManyToOne(() => Usuario, usuario => usuario.favoritos, { 
+    onDelete: 'CASCADE',
+    eager: true
+  })
   usuario: Usuario;
 
-  @ManyToOne(() => Lugar, lugar => lugar.favoritos, { onDelete: 'CASCADE' })
+  @ManyToOne(() => Lugar, lugar => lugar.favoritos, { 
+    onDelete: 'CASCADE',
+    eager: true
+  })
   lugar: Lugar;
 
-  @Column()
+  @CreateDateColumn()
   fecha_guardado: Date;
 }
+

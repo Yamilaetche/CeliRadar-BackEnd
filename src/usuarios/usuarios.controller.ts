@@ -1,32 +1,34 @@
-import { Controller, Get, Post, Put, Delete, Param, Body } from '@nestjs/common';
+import { Controller, Post, Body, Param, Get } from '@nestjs/common';
 import { UsuariosService } from './usuarios.service';
+import { RegistroUsuarioDto } from './DTOs/registro-usuario.dto';
+import { LoginUsuarioDto } from './DTOs/login-usuario.dto';
 
 @Controller('usuarios')
 export class UsuariosController {
   constructor(private readonly usuariosService: UsuariosService) {}
 
-  @Get()
-  findAll() {
-    return this.usuariosService.findAll();
+  @Post('registro')
+  registrar(@Body() datos: RegistroUsuarioDto) {
+    return this.usuariosService.registrar(datos);
+  }
+
+  @Post('login')
+  login(@Body() datos: LoginUsuarioDto) {
+    return this.usuariosService.login(datos);
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.usuariosService.findOne(Number(id));
+  obtener(@Param('id') id: number) {
+    return this.usuariosService.obtenerUsuario(id);
   }
 
-  @Post()
-  create(@Body() data: any) {
-    return this.usuariosService.create(data);
+  @Post(':id/activar-suscripcion')
+  activar(@Param('id') id: number) {
+    return this.usuariosService.activarSuscripcion(id);
   }
 
-  @Put(':id')
-  update(@Param('id') id: string, @Body() data: any) {
-    return this.usuariosService.update(Number(id), data);
-  }
-
-  @Delete(':id')
-  delete(@Param('id') id: string) {
-    return this.usuariosService.delete(Number(id));
+  @Post(':id/desactivar-suscripcion')
+  desactivar(@Param('id') id: number) {
+    return this.usuariosService.desactivarSuscripcion(id);
   }
 }
